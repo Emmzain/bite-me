@@ -631,8 +631,7 @@ function renderDetailsSummary(){
     addBtn.classList.remove('hidden');
   }
 }
-// show the details popup once when the site first loads
-window.addEventListener('load', () => setTimeout(openDetails, 900));
+// details popup is loaded on demand
 
 function renderMenu(filter='all'){
   const grid = document.getElementById('menuGrid');
@@ -737,15 +736,28 @@ function closeCart(){
 function sendWhatsAppOrder(){
   const ids = Object.keys(cart);
   if(ids.length === 0) return;
-  let lines = ["Hi Bite Me! I'd like to order:"];
-  if(customerDetails && customerDetails.name){
-    lines.push("");
-    lines.push(`Name: ${customerDetails.name}`);
-    lines.push(`Address: ${customerDetails.address}`);
-    lines.push(`Phone: ${customerDetails.phone}`);
-    if(customerDetails.altPhone) lines.push(`Alt Phone: ${customerDetails.altPhone}`);
-    lines.push("");
+  
+  if(!customerDetails || !customerDetails.name){
+    // Highlight the addDetailsBtn to call attention
+    const btn = document.getElementById('addDetailsBtn');
+    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    btn.classList.add('border-red-500', 'text-red-500', 'bg-red-50', 'scale-[1.02]');
+    setTimeout(() => {
+      btn.classList.remove('border-red-500', 'text-red-500', 'bg-red-50', 'scale-[1.02]');
+    }, 1500);
+    // Open details modal automatically
+    openDetails();
+    return;
   }
+  
+  let lines = ["Hi Bite Me! I'd like to order:"];
+  lines.push("");
+  lines.push(`Name: ${customerDetails.name}`);
+  lines.push(`Address: ${customerDetails.address}`);
+  lines.push(`Phone: ${customerDetails.phone}`);
+  if(customerDetails.altPhone) lines.push(`Alt Phone: ${customerDetails.altPhone}`);
+  lines.push("");
+  
   let total = 0;
   ids.forEach(id => {
     const item = menu.find(m => m.id == id);
