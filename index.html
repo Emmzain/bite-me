@@ -202,11 +202,18 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
 
 <!-- ===== HERO ===== -->
 <header id="home" class="relative pt-32 pb-20 md:pt-44 md:pb-28 overflow-hidden">
-  <div class="absolute inset-0 -z-10" style="background:radial-gradient(circle at 15% 20%, var(--cream-2), var(--cream) 55%)"></div>
+  <!-- Base background gradient -->
+  <div class="absolute inset-0 -z-30" style="background:radial-gradient(circle at 15% 20%, var(--cream-2), var(--cream) 55%)"></div>
+  
+  <!-- Right fading flame burger image -->
+  <div class="absolute right-0 top-0 bottom-0 w-full md:w-[48%] -z-20 bg-cover bg-center opacity-30 md:opacity-100 transition-opacity" style="background-image: url('images/burger-lamb.jpg');">
+    <div class="absolute inset-0" style="background: linear-gradient(to right, var(--cream) 0%, rgba(255, 247, 236, 0.3) 60%, transparent 100%);"></div>
+  </div>
+
   <!-- floating blobs -->
   <div class="absolute -top-10 -left-16 w-72 h-72 rounded-full opacity-40 -z-10" style="background:var(--mustard);filter:blur(50px)"></div>
-  <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-30 -z-10" style="background:var(--pickle);filter:blur(60px)"></div>
-  <div class="absolute top-1/3 right-1/4 w-56 h-56 rounded-full opacity-20 -z-10" style="background:var(--red);filter:blur(70px)"></div>
+  <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full opacity-20 -z-10" style="background:var(--pickle);filter:blur(60px)"></div>
+  <div class="absolute top-1/3 right-1/4 w-56 h-56 rounded-full opacity-10 -z-10" style="background:var(--red);filter:blur(70px)"></div>
   <!-- dotted texture -->
   <div class="absolute inset-0 -z-10 opacity-[.35]" style="background-image:radial-gradient(var(--char) 1.4px, transparent 1.4px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%, black 0%, transparent 70%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%, black 0%, transparent 70%)"></div>
   <!-- sesame speckle -->
@@ -248,13 +255,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
       </div>
     </div>
 
-    <!-- signature: real burger photo -->
-    <div class="relative flex justify-center reveal in" style="transition-delay:.15s">
-      <div class="relative max-w-md w-full">
-        <img src="images/burger-bratwurst.jpg" alt="Featured Fresh Burger" class="w-full h-auto object-cover rounded-[32px] border-4 border-white shadow-2xl float rotate-2">
-        <div class="absolute top-4 right-2 bg-white rounded-2xl px-4 py-2 shadow-lg font-display text-sm font-700 -rotate-6 float" style="animation-delay:1.4s">🔥 Fresh off the grill</div>
-      </div>
-    </div>
+    <!-- Right column spacer so background flame burger shows through on desktop -->
+    <div class="hidden md:block h-[420px]"></div>
   </div>
 </header>
 
