@@ -185,11 +185,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:va
       </button>
     </div>
     <div class="flex items-center gap-3">
-      <button id="installBtn" onclick="triggerAppInstall()" class="hidden w-11 h-11 rounded-full bg-white/70 border-2 border-[var(--char)] flex items-center justify-center hover:bg-[var(--char)] hover:text-white transition" aria-label="Add app to home screen" title="Add to Home Screen">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M12 18h.01M9 6h6"/><path d="M12 10v4M10 12h4"/></svg>
-      </button>
-      <button onclick="openDetails()" class="relative w-11 h-11 rounded-full bg-white/70 border-2 border-[var(--char)] flex items-center justify-center hover:bg-[var(--char)] hover:text-white transition" aria-label="Delivery details">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <!-- Download App Button (Mobile view only) -->
+      <button onclick="triggerAppInstall()" class="md:hidden bg-[var(--red)] text-white hover:bg-[var(--red-dark)] px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1 shadow-sm border border-[var(--char)]/5">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download App
       </button>
       <button onclick="openCart()" class="relative w-11 h-11 rounded-full bg-white/70 border-2 border-[var(--char)] flex items-center justify-center hover:bg-[var(--char)] hover:text-white transition group" aria-label="Open cart">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
@@ -552,10 +551,10 @@ if('serviceWorker' in navigator){
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  document.getElementById('installBtn').classList.remove('hidden');
+  document.getElementById('installBtn')?.classList.remove('hidden');
 });
 window.addEventListener('appinstalled', () => {
-  document.getElementById('installBtn').classList.add('hidden');
+  document.getElementById('installBtn')?.classList.add('hidden');
   deferredInstallPrompt = null;
 });
 
@@ -577,14 +576,14 @@ async function triggerNativeInstall() {
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
-    document.getElementById('installBtn').classList.add('hidden');
+    document.getElementById('installBtn')?.classList.add('hidden');
   } else {
     alert('To download/install Bite Me:\n\n1. On Desktop Chrome/Edge: Look for the install icon 🖥️ in the URL bar (right-side).\n2. On Android: Tap browser options (three dots) -> "Add to Home screen" or "Install App".\n3. On iPhone: Tap the Share button -> "Add to Home Screen".');
   }
 }
 // iOS Safari never fires beforeinstallprompt — show the button anyway so the tap opens instructions
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
-  document.addEventListener('DOMContentLoaded', () => document.getElementById('installBtn').classList.remove('hidden'));
+  document.addEventListener('DOMContentLoaded', () => document.getElementById('installBtn')?.classList.remove('hidden'));
 }
 
 let cart = {}; // id -> qty
